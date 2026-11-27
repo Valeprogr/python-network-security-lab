@@ -15,3 +15,17 @@ server.bind((host, port))
 server.listen()
 
 print("Server is listening...")
+
+# TODO 4: Wait for a client connection
+connection, address = server.accept()
+
+# TODO 5: Print the client's address
+print("Client connected:", address)
+
+data = connection.recv(1024)
+decode_data = data.decode("utf-8")
+print("Received: ", decode_data)
+
+# TODO 6: Close the client and server sockets
+connection.close()
+server.close()
