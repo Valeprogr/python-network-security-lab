@@ -6,66 +6,122 @@
 
 This is my first personal cybersecurity project, created to improve my understanding of computer networks, communication protocols, and network security using Python.
 
-The goal is to learn through small practical challenges, starting with basic network concepts and gradually moving towards packet analysis and traffic monitoring.
+I'm learning through small practical challenges, starting with basic network concepts and gradually moving towards packet analysis and traffic monitoring.
 
-I will document my progress, explain what I learn, and develop simple Python tools along the way.
+In this repository, I document my progress, explain what I learn, and build simple Python programs to understand how network communication works.
 
 ## Learning Objectives
 
 - Understand IP addresses, ports, and network interfaces.
-- Learn how DNS works.
+- Learn how DNS resolution works.
 - Explore TCP and UDP communication.
-- Understand how packets travel through a network.
-- Analyze network traffic using Python.
-- Identify unusual traffic patterns.
+- Understand how clients and servers communicate.
+- Learn how data is transmitted over a network.
+- Analyze network packets using Python and Wireshark.
+- Identify unusual network activity.
 - Practice documenting technical findings.
 
 ## Technologies
 
 **Language:** Python 3
 
-**Libraries:** Socket, Scapy (planned)
+**Libraries:** `socket`, `ipaddress`, Scapy (planned)
 
-**Tools:** Wireshark (planned), Git, GitHub
+**Tools:** Git, GitHub, Wireshark (planned)
 
-**Environment:** Local computer and authorized test networks
+**Environment:** macOS, localhost and authorized test networks
 
 ## Challenges
 
 | # | Challenge | Status |
 |---|---|---|
-| 01 | Network Discovery | In Progress |
-| 02 | DNS Lookup | Planned |
-| 03 | TCP Connection | Planned |
-| 04 | UDP Communication | Planned |
-| 05 | Packet Analysis | Planned |
-| 06 | Traffic Statistics | Planned |
-| 07 | Security Report | Planned |
+| 01 | Network Discovery | ✅ Completed |
+| 02 | DNS Lookup | ✅ Completed |
+| 03 | TCP Connectivity Checker | ✅ Completed |
+| 04 | TCP Client-Server Communication | ✅ Completed |
+| 05 | Packet Analysis with Wireshark | 🔜 Planned |
+| 06 | UDP Communication | 🔜 Planned |
+| 07 | Traffic Analysis with Python | 🔜 Planned |
+| 08 | Security Report | 🔜 Planned |
+
+## Completed Challenges
+
+### 01 – Network Discovery
+
+Created a Python script to retrieve information about my computer and its IP address.
+
+**What I learned:**
+- How to retrieve a hostname using Python.
+- The difference between private and public IP addresses.
+- What loopback addresses are and how localhost works.
+- How to identify IPv4 addresses using the `ipaddress` library.
+
+### 02 – DNS Lookup
+
+Developed a simple Python tool that resolves domain names into IPv4 addresses.
+
+**What I learned:**
+- How DNS resolution works.
+- How to use `socket.gethostbyname()`.
+- How to handle DNS resolution errors using `try/except`.
+- Why successful DNS resolution does not guarantee that a website is available.
+
+### 03 – TCP Connectivity Checker
+
+Built a Python script to test whether a TCP connection can be established to a specific server and port.
+
+**What I learned:**
+- How TCP connections work.
+- How to use `socket.create_connection()`.
+- The difference between DNS resolution, TCP connectivity, and HTTPS availability.
+- Why ports are important in networking and security.
+- Why TCP does not automatically encrypt communication.
+
+### 04 – TCP Client-Server Communication
+
+Created a basic TCP server and client using Python sockets.
+
+The server listens on localhost, accepts a connection, and receives a message sent by the client.
+
+**What I learned:**
+- How to create a TCP socket using `AF_INET` and `SOCK_STREAM`.
+- How `bind()`, `listen()`, and `accept()` work.
+- How clients connect to servers.
+- How to send and receive data using `sendall()` and `recv()`.
+- How to convert strings into bytes using `encode()` and back into text using `decode()`.
+- The difference between server ports and temporary client ports.
+- Why services bound to localhost are not directly accessible from other devices.
 
 ## Project Structure
 
 ```text
-challenges/  Python exercises and scripts
-reports/     Learning notes and security reports
-samples/     Synthetic or sanitized test data
+python-network-security-lab/
+├── README.md
+├── challenges/
+│   ├── 01_network_discovery.py
+│   ├── 02_dns_lookup.py
+│   ├── 03_tcp_connection.py
+│   └── 04_tcp_server/
+│       ├── server.py
+│       └── client.py
+├── reports/
+└── samples/
 ```
+
+*The project structure will grow as I complete new challenges.*
 
 ## Security & Ethics
 
-All experiments will be performed on my own devices or in environments where I have permission to test.
+All experiments are performed on my own devices or in environments where I have permission to test.
 
-I will not publish sensitive information, private network data, credentials, or unfiltered packet captures.
+I do not publish sensitive information, credentials, private network data, or unfiltered packet captures.
 
-## Progress
+## Next Steps
 
-**Challenge 01 – Network Discovery**
+My next goal is to use Wireshark to observe the TCP packets generated by my Python client and server.
 
-Goal: Identify my computer's hostname and local IP address using Python.
-
-Concepts: `socket`, hostname resolution, IPv4, local networking.
-
-Status: In Progress
+I want to understand the TCP handshake, inspect network traffic, and connect what I have learned in Python with real packet analysis.
 
 ---
 
-*This is a learning project and will be updated as I complete new challenges.*
+*This is an ongoing learning project. I will continue updating it as I complete new challenges.*
